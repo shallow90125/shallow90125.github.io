@@ -1,0 +1,39 @@
+---
+import photo from '../assets/obscured-by-clouds-512.webp'
+---
+
+<div class='group size-full' data-ascii-art>
+  <canvas
+    class='block size-full group-data-fallback:hidden'
+    role='img'
+    aria-label='画面を満たす白い光が弱まりながら縮んでいき、木漏れ日の玉ボケの奥に赤い人影が滲む写真が文字の集まりとして現れ、全体の光がゆっくり揺らめき続けるアニメーション'
+  ></canvas>
+  <img
+    class='hidden size-full object-cover group-data-fallback:block'
+    src={photo.src}
+    width={photo.width}
+    height={photo.height}
+    alt='木漏れ日の玉ボケの奥に赤い人影が滲む写真'
+  />
+</div>
+
+<script>
+  import { startAscii } from '../ascii/startAscii'
+
+  const root = document.querySelector<HTMLElement>('[data-ascii-art]')
+  const canvas = root?.querySelector('canvas')
+  const image = root?.querySelector('img')
+
+  if (root && canvas && image) {
+    const showPhoto = () => {
+      root.dataset.fallback = 'true'
+    }
+    try {
+      await image.decode()
+      startAscii(canvas, image, showPhoto)
+    } catch (error) {
+      console.error(error)
+      showPhoto()
+    }
+  }
+</script>

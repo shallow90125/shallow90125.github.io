@@ -27,4 +27,7 @@ export default defineConfig({
   staged: {
     '*': 'vp check --fix',
   },
+  test: {
+    includeSource: ['src/**/*.ts'],
+  },
 })

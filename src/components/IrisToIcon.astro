@@ -1,0 +1,34 @@
+<div data-iris-track>
+  <div class='sticky top-0 min-h-lvh'>
+    <div class='pointer-events-none relative z-10 h-lvh overflow-hidden' data-iris-stage>
+      <div
+        class='absolute top-1/2 left-1/2 size-[max(100vw,100lvh)] -translate-1/2 overflow-hidden will-change-transform'
+        data-iris-frame
+      >
+        <slot />
+      </div>
+      <div
+        class='absolute top-1/2 left-1/2 size-(--icon) -translate-1/2 overflow-hidden rounded-full opacity-0'
+        data-iris-icon
+      >
+        <slot name='icon' />
+      </div>
+    </div>
+    <div class='invisible opacity-0' data-iris-behind>
+      <slot name='behind' />
+    </div>
+  </div>
+  <div class='h-[275lvh]'></div>
+</div>
+
+<script>
+  import { startIris } from '../iris/startIris'
+
+  const track = document.querySelector<HTMLElement>('[data-iris-track]')
+  const stage = document.querySelector<HTMLElement>('[data-iris-stage]')
+  const frame = document.querySelector<HTMLElement>('[data-iris-frame]')
+  const icon = document.querySelector<HTMLElement>('[data-iris-icon]')
+  const behind = document.querySelector<HTMLElement>('[data-iris-behind]')
+
+  if (track && stage && frame && icon && behind) startIris({ behind, frame, icon, stage, track })
+</script>

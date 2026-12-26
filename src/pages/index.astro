@@ -1,17 +1,60 @@
 ---
+import photo256 from '../assets/obscured-by-clouds-256.webp'
+import photo512 from '../assets/obscured-by-clouds-512.webp'
+import photo768 from '../assets/obscured-by-clouds-768.webp'
+import AsciiArtContent from '../components/AsciiArtContent.astro'
+import IrisToIcon from '../components/IrisToIcon.astro'
+import ProfileContent from '../components/ProfileContent.astro'
+
 import '../styles/global.css'
+
+const title = 'shallow90125'
+const description = 'shallow90125 のプロフィールページ。GitHub、X、Keyoxide、メールへのリンク。'
+const pageUrl = new URL(Astro.url.pathname, Astro.site)
+const shareImage = new URL('/og.jpg', Astro.site)
 ---
 
-<html lang='en'>
+<html lang='ja'>
   <head>
     <meta charset='utf-8' />
-    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
-    <link rel='icon' href='/favicon.ico' />
+    <link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' />
+    <link rel='icon' type='image/png' href='/favicon-192.png' sizes='192x192' />
+    <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
     <meta name='viewport' content='width=device-width' />
+    <meta name='theme-color' content='#04080a' />
     <meta name='generator' content={Astro.generator} />
-    <title>Astro</title>
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <link rel='canonical' href={pageUrl} />
+    <meta property='og:type' content='website' />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:url' content={pageUrl} />
+    <meta property='og:image' content={shareImage} />
+    <meta property='og:image:width' content='1200' />
+    <meta property='og:image:height' content='630' />
+    <meta
+      property='og:image:alt'
+      content='木漏れ日の玉ボケの奥に赤い人影が滲む写真を、文字の集まりで描いた絵'
+    />
+    <meta name='twitter:card' content='summary_large_image' />
   </head>
-  <body>
-    <h1>Astro</h1>
+  <body class='bg-[#04080a] [--icon:clamp(11rem,9rem+8vw,16rem)] [--ink-faint:#a8ab98] [--ink:#e9e9dc] [--link-hover:#f0e6ba] [--link:#edab80]'>
+    <IrisToIcon>
+      <AsciiArtContent />
+      <img
+        slot='icon'
+        class='size-full'
+        src={photo512.src}
+        srcset={`${photo256.src} 256w, ${photo512.src} 512w, ${photo768.src} 768w`}
+        sizes='clamp(11rem, 9rem + 8vw, 16rem)'
+        width={photo512.width}
+        height={photo512.height}
+        alt=''
+      />
+      <main slot='behind' class='relative -mt-[calc(50lvh-var(--icon)/2-2rem)] px-6 pb-32'>
+        <ProfileContent />
+      </main>
+    </IrisToIcon>
   </body>
 </html>
