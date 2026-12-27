@@ -1,49 +1,57 @@
 ---
-const links = [
-  {
-    href: 'https://github.com/shallow90125',
-    label: 'GitHub',
-    rel: 'me noopener noreferrer',
-    target: '_blank',
-  },
-  {
-    href: 'https://x.com/shallow90125',
-    label: 'X',
-    rel: 'me noopener noreferrer',
-    target: '_blank',
-  },
-  {
-    href: 'https://keyoxide.org/42C210F5EBF1579323163ACAE5C5E09F78536D68',
-    label: 'Keyoxide',
-    rel: 'me noopener noreferrer',
-    target: '_blank',
-  },
-  { href: 'mailto:shallow90125@gmail.com', label: 'Email', rel: 'me', target: undefined },
-  {
-    href: 'https://blog.shallow90125.dev',
-    label: 'Blog',
-    rel: 'me noopener noreferrer',
-    target: '_blank',
-  },
+const rows = [
+  [
+    {
+      href: 'https://github.com/shallow90125',
+      label: 'GitHub',
+      rel: 'me noopener noreferrer',
+      target: '_blank',
+    },
+    {
+      href: 'https://x.com/shallow90125',
+      label: 'X',
+      rel: 'me noopener noreferrer',
+      target: '_blank',
+    },
+    { href: 'mailto:shallow90125@gmail.com', label: 'Email', rel: 'me', target: undefined },
+  ],
+  [
+    {
+      href: 'https://keyoxide.org/42C210F5EBF1579323163ACAE5C5E09F78536D68',
+      label: 'Keyoxide',
+      rel: 'me noopener noreferrer',
+      target: '_blank',
+    },
+    {
+      href: 'https://blog.shallow90125.dev',
+      label: 'Blog',
+      rel: 'me noopener noreferrer',
+      target: '_blank',
+    },
+  ],
 ]
 ---
 
 <div class='flex size-full flex-col items-center gap-24 font-mono text-(--ink)'>
   <header class='flex flex-col items-center gap-5'>
     <h1 class='text-2xl font-semibold tracking-tight sm:text-3xl'>shallow90125</h1>
-    <ul class='flex flex-wrap justify-center gap-x-6'>
-      {links.map(({ label, href, target, rel }) => (
-        <li>
-          <a
-            class='inline-block py-2 text-(--link) underline decoration-1 underline-offset-4 hover:text-(--link-hover) focus-visible:outline-2 focus-visible:outline-offset-4'
-            href={href}
-            target={target}
-            rel={rel}
-          >
-            {label}
-          </a>
-        </li>
+    <div class='flex flex-col items-center'>
+      {rows.map((links) => (
+        <ul class='flex gap-6'>
+          {links.map(({ label, href, target, rel }) => (
+            <li>
+              <a
+                class='inline-block py-2 text-(--link) underline decoration-1 underline-offset-4 hover:text-(--link-hover) focus-visible:outline-2 focus-visible:outline-offset-4'
+                href={href}
+                target={target}
+                rel={rel}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       ))}
-    </ul>
+    </div>
   </header>
 </div>
